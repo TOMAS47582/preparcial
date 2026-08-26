@@ -1,0 +1,266 @@
+/* ============================================================
+   Estilos - Farmacia Del Pueblo (Clase 06, integradora)
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #2d3436;
+}
+
+/* --- Encabezado --- */
+.encabezado {
+    background-color: #00695c;
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.encabezado p {
+    opacity: 0.85;
+}
+
+/* --- Navegación --- */
+.navegacion {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    background-color: #00453d;
+    padding: 12px;
+}
+
+.navegacion a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navegacion a:hover {
+    text-decoration: underline;
+}
+
+/* --- Contenido principal --- */
+.principal {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* --- KPIs --- */
+.resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.kpi {
+    flex: 1 1 200px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 18px;
+    text-align: center;
+    border-top: 5px solid #00695c;
+}
+
+.kpi.alerta {
+    border-top-color: #c62828;
+}
+
+.kpi-valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #00695c;
+}
+
+.kpi.alerta .kpi-valor {
+    color: #c62828;
+}
+
+.kpi-titulo {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* --- Secciones --- */
+.seccion {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1 1 380px;
+}
+
+.seccion h2 {
+    color: #00695c;
+    margin-bottom: 14px;
+    font-size: 1.15rem;
+}
+
+.seccion h3 {
+    color: #00695c;
+    margin: 18px 0 8px;
+    font-size: 1rem;
+}
+
+/* --- Formulario --- */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formulario label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.formulario input,
+.formulario select {
+    padding: 10px;
+    border: 1px solid #b2dfdb;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.formulario button {
+    margin-top: 16px;
+    padding: 12px;
+    background-color: #00695c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background-color: #00453d;
+}
+
+/* --- Mensajes --- */
+.mensaje {
+    margin-top: 12px;
+    font-weight: 600;
+    min-height: 1.2em;
+}
+
+.mensaje.ok {
+    color: #2e7d32;
+}
+
+.mensaje.error {
+    color: #c62828;
+}
+
+/* --- Últimas ventas --- */
+.lista-ventas {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.venta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 6px 2px;
+    font-size: 0.92rem;
+}
+
+.venta .monto {
+    font-weight: 700;
+    color: #00695c;
+    white-space: nowrap;
+}
+
+/* --- Tablas --- */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.tabla th {
+    background-color: #e0f2f1;
+    color: #00453d;
+    text-align: left;
+    padding: 8px;
+}
+
+.tabla td {
+    padding: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tabla tr:hover td {
+    background-color: #f4faf9;
+}
+
+.numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.rojo {
+    color: #c62828;
+    font-weight: 700;
+}
+
+.chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-left: 6px;
+}
+
+.chip.reponer {
+    background-color: #ffcdd2;
+    color: #b71c1c;
+}
+
+.chip.receta {
+    background-color: #bbdefb;
+    color: #0d47a1;
+}
+
+.sin-resultados {
+    color: #777;
+}
+
+/* --- Pie de página --- */
+.pie {
+    text-align: center;
+    padding: 16px;
+    background-color: #00453d;
+    color: #ffffff;
+    margin-top: 24px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 700px) {
+    .fila {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmacia Del Pueblo - Mostrador</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>💊 Farmacia Del Pueblo</h1>
+        <p>Mostrador y gestión diaria</p>
+    </header>
+
+    <nav class="navegacion">
+        <a href="#venta">Vender</a>
+        <a href="#stock">Stock</a>
+        <a href="#reportes">Reportes</a>
+    </nav>
+
+    <main class="principal">
+
+        <!-- KPIs del día -->
+        <section class="resumen">
+            <div class="kpi">
+                <p class="kpi-valor" id="kpiVentasHoy">—</p>
+                <p class="kpi-titulo">Ventas de hoy</p>
+            </div>
+            <div class="kpi">
+                <p class="kpi-valor" id="kpiTotalHoy">—</p>
+                <p class="kpi-titulo">Recaudado hoy</p>
+            </div>
+            <div class="kpi alerta">
+                <p class="kpi-valor" id="kpiAReponer">—</p>
+                <p class="kpi-titulo">Medicamentos a reponer</p>
+            </div>
+        </section>
+
+        <div class="fila">
+
+            <!-- Mostrador: registrar una venta -->
+            <section id="venta" class="seccion">
+                <h2>Registrar venta</h2>
+
+                <form id="formVenta" class="formulario">
+
+                    <label for="cliente">Cliente</label>
+                    <input type="text" id="cliente" maxlength="100"
+                           placeholder="Ej: Marta Suárez" required>
+
+                    <label for="medicamento">Medicamento</label>
+                    <!-- Combo poblado desde la API, con precio y stock visibles -->
+                    <select id="medicamento" required>
+                        <option value="">Cargando medicamentos...</option>
+                    </select>
+
+                    <label for="cantidad">Cantidad</label>
+                    <input type="number" id="cantidad" min="1" step="1" value="1" required>
+
+                    <button type="submit">Registrar venta</button>
+                </form>
+
+                <p id="mensaje" class="mensaje"></p>
+
+                <h3>Últimas ventas</h3>
+                <div id="listadoVentas" class="lista-ventas"></div>
+            </section>
+
+            <!-- Stock -->
+            <section id="stock" class="seccion">
+                <h2>Stock de medicamentos</h2>
+                <table class="tabla" id="tablaMedicamentos">
+                    <thead>
+                        <tr><th>Medicamento</th><th>Laboratorio</th><th>Precio</th><th>Stock</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+        </div>
+
+        <!-- Reportes -->
+        <div id="reportes" class="fila">
+
+            <section class="seccion">
+                <h2>Ventas por día</h2>
+                <table class="tabla" id="tablaVentasPorDia">
+                    <thead>
+                        <tr><th>Día</th><th>Ventas</th><th>Unidades</th><th>Total</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section class="seccion">
+                <h2>Los 5 más vendidos</h2>
+                <table class="tabla" id="tablaMasVendidos">
+                    <thead>
+                        <tr><th>Medicamento</th><th>Unidades</th><th>Total</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="pie">
+        <p>Programación II - Clase 06 (integradora) · Instituto Superior Villa del Rosario · 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
